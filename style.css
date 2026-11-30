@@ -65,10 +65,11 @@ h1{font-family:var(--title);font-weight:700;font-size:clamp(34px,9.5vw,64px);lin
 /* ---------- читалка ---------- */
 #reader{justify-content:flex-start}
 .topbar{position:relative;z-index:5;width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px;height:48px}
-.progress{display:flex;gap:6px}
-.progress i{width:18px;height:3px;background:rgba(159,180,189,.25);transition:background .5s;transform:skewX(-30deg)}
+/* 15 страниц: полоски сжимаются под ширину экрана, кнопки справа всегда на месте */
+.progress{display:flex;gap:4px;flex:1;min-width:0;margin-right:14px}
+.progress i{flex:1 1 0;max-width:18px;min-width:3px;height:3px;background:rgba(159,180,189,.25);transition:background .5s;transform:skewX(-30deg)}
 .progress i.done{background:var(--amber);box-shadow:0 0 6px var(--glow)}
-.controls{display:flex;gap:6px}
+.controls{display:flex;gap:6px;flex-shrink:0}
 .controls button{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;opacity:.45;border:1px solid rgba(159,180,189,.35);transition:.3s}
 .controls svg{width:16px;height:16px;display:block}
 .controls button.on{opacity:1;box-shadow:0 0 10px rgba(255,160,70,.35);background:rgba(255,160,70,.1);border-color:rgba(255,180,90,.45)}
