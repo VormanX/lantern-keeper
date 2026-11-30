@@ -357,8 +357,7 @@ function strike(c, k, animate, strikeMs = 1100) {
   if (!line) {
     c.style.setProperty("--ox", "50%"); c.style.setProperty("--oy", "50%");
     c.classList.add("open");
-    P_("dispel", .5);
-    embers(x + w / 2, y + h / 2, w * .5, h * .4, 8);
+    // искры и звук рассеивания при открытии убраны (01.12, «очень не очень»)
     return;
   }
   // удар врага (5-й элемент "enemy"): тёмный хлёст по линии, удар по герою – и его крик
@@ -380,7 +379,7 @@ function strike(c, k, animate, strikeMs = 1100) {
   setTimeout(() => { if (c.isConnected && c.classList.contains("armed")) { c.classList.remove("armed"); slashCover(c, line, x, y, w, h, noDispel); } }, strikeMs);
 }
 function slashCover(c, line, x, y, w, h, noDispel) {
-  if (!noDispel) setTimeout(() => SFX.play("dispel", .9), 180);
+  // звук рассеивания при открытии убран (01.12)
   // линия разреза в пикселях страницы – ровно как нарисована в редакторе
   const [x0, y0, x1, y1] = line.map((v, i) => (i % 2 ? y + v / 100 * h : x + v / 100 * w));
   const dx = x1 - x0, dy = y1 - y0, ax = x0, ay = y0, bx = x1, by = y1;
@@ -398,13 +397,7 @@ function slashCover(c, line, x, y, w, h, noDispel) {
   const mx = ((ax + bx) / 2 - x) / w * 100, my = ((ay + by) / 2 - y) / h * 100;
   c.style.setProperty("--ox", mx + "%"); c.style.setProperty("--oy", my + "%");
   setTimeout(() => {
-    c.classList.add("open");
-    for (let i = 0; i < 22; i++) {            // искры вдоль разреза, отлетают поперёк него
-      const t = Math.random(), px = x0 + (x1 - x0) * t, py = y0 + (y1 - y0) * t;
-      const side = Math.random() < .5 ? 1 : -1, n = ang + side * Math.PI / 2 + (Math.random() - .5) * .8;
-      const d = 20 + Math.random() * Math.min(w, h) * .35;
-      spark(px, py, Math.cos(n) * d + dx * .1, Math.sin(n) * d + dy * .1, Math.random() * .25);
-    }
+    c.classList.add("open");                // искры вдоль разреза убраны (01.12)
   }, 230);
 }
 // тень рассечена: сразу после пика удара – звук разреза, следом – её вопль
