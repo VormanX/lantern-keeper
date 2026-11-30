@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1013">
+<title>Хранитель фонаря</title>
+<meta property="og:title" content="Хранитель фонаря">
+<meta property="og:description" content="Легенда о хранителе огня ⚔️">
+<meta property="og:image" content="https://vormanx.github.io/lantern-keeper/pages/cover.jpg">
+<meta property="og:url" content="https://vormanx.github.io/lantern-keeper/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+<canvas id="storm"></canvas>
+<div id="flash"></div>
+
+<!-- Обложка -->
+<section id="intro" class="screen active">
+  <div class="sigil"><div class="portrait"></div></div>
+  <div class="intro-text">
+    <p class="subtitle" data-t="subtitle"></p>
+    <h1 data-t="title"></h1>
+    <button id="openBtn" class="steel-btn" data-t="openButton"></button>
+    <p class="hint">🎧 со звуком – эпичнее</p>
+  </div>
+</section>
+
+<!-- Пролог -->
+<section id="prologue" class="screen">
+  <p class="story-text" id="prologueText"></p>
+  <p class="tap-hint">коснись экрана, чтобы продолжить</p>
+</section>
+
+<!-- Комикс -->
+<section id="reader" class="screen">
+  <div class="topbar">
+    <div class="progress" id="progress"></div>
+    <div class="controls">
+      <button id="autoBtn" title="Автопрокрутка" class="on"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+      <button id="zoomBtn" title="Приближать кадры" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></button>
+      <button id="soundBtn" title="Звук" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.5" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div id="stage">
+    <div id="cam">
+      <div id="page">
+        <img id="pageImg" alt="">
+        <div id="covers"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Эпилог -->
+<section id="epilogue" class="screen">
+  <p class="label">Эпилог</p>
+  <div id="epilogueLines"></div>
+  <button id="toFinale" class="steel-btn hidden">Дальше ⚔️</button>
+</section>
+
+<!-- Финал -->
+<section id="finale" class="screen scroll">
+  <!-- праздничная часть – только по ссылке с ключом ?g=… (для Матвея); без ключа – строгий финал «Конец легенды» -->
+  <div class="block" id="bdayBlock">
+    <h2 class="bday" data-t="greetingTitle"></h2>
+    <div class="cake" id="cake">
+      <div class="candles">
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+      </div>
+      <div class="tier t2"></div>
+      <div class="tier t1"></div>
+    </div>
+    <p class="hint" id="cakeHint">Загадай желание и задуй свечи – коснись огоньков</p>
+  </div>
+
+  <div class="block letter" id="letter"></div>
+
+  <div class="block" id="gameBlock">
+    <h3 data-t="gameTitle"></h3>
+    <p class="hint"><span data-t="gameHint"></span> · <b id="caught">0</b> / <span id="need"></span></p>
+    <div id="arena"></div>
+  </div>
+
+  <div class="block end">
+    <h2 class="bday" id="endTitle" data-t="endTitle" hidden></h2>
+    <div class="sigil small"><div class="portrait"></div></div>
+    <button id="reread" class="steel-btn" data-t="rereadButton"></button>
+  </div>
+</section>
+
+<div id="modal" class="hidden"><div class="modal-card"><p id="modalText"></p><button class="steel-btn" id="modalClose">⚔️</button></div></div>
+
+<script src="pages.js?v=2"></script>
+<script src="slashes.js?v=4"></script>
+<script src="sound.js?v=13"></script>
+<script src="soundmap.js?v=11"></script>
+<script src="pacing.js?v=2"></script>
+<script src="content.js?v=35"></script>
+<script src="app.js?v=26"></script>
+</body>
+</html>
